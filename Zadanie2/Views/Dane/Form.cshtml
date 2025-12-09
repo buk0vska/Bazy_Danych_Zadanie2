@@ -1,0 +1,68 @@
+﻿@model Zadanie2.Models.Dane
+
+@{
+    ViewData["Title"] = "Formularz rejestracyjny";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Form" method="post" novalidate>
+    <div asp-validation-summary="All"></div>
+
+    <div>
+        <label asp-for="Imie"></label>
+        <input asp-for="Imie" />
+        <span asp-validation-for="Imie"></span>
+    </div>
+
+    <div>
+        <label asp-for="Nazwisko"></label>
+        <input asp-for="Nazwisko" />
+        <span asp-validation-for="Nazwisko"></span>
+    </div>
+
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" type="email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div>
+        <label asp-for="Haslo"></label>
+        <input asp-for="Haslo" />
+        <span asp-validation-for="Haslo"></span>
+    </div>
+
+    <div>
+        <label asp-for="PotwierdzenieHasla"></label>
+        <input asp-for="PotwierdzenieHasla" />
+        <span asp-validation-for="PotwierdzenieHasla"></span>
+    </div>
+
+    <div>
+        <label asp-for="Telefon"></label>
+        <input asp-for="Telefon" />
+        <span asp-validation-for="Telefon"></span>
+    </div>
+
+    <div>
+        <label asp-for="Wiek"></label>
+        <input asp-for="Wiek" />
+        <span asp-validation-for="Wiek"></span>
+    </div>
+
+    <div>
+        <label asp-for="Miasto"></label>
+        <select asp-for="Miasto" asp-items="Html.GetEnumSelectList<Zadanie2.Models.Miasta>()">
+            <option value="">-- wybierz --</option>
+        </select>
+        <span asp-validation-for="Miasto"></span>
+    </div>
+
+    <button type="submit">Wyślij</button>
+    <button type="reset">Wyczyść</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
